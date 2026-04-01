@@ -1,10 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #2196F3;
-  --color-secondary: #FF9800;
-  --color-success: #4CAF50;
-  --color-muted: #9E9E9E;
+  --color-primary: #1e293b;
+  --color-primary-light: #334155;
+  --color-primary-dark: #0f172a;
+  --color-accent: #14b8a6;
+  --color-accent-light: #2dd4bf;
+  --color-accent-dark: #0d9488;
+  --color-success: #22c55e;
+  --color-muted: #64748b;
 }
 
 @layer base {
@@ -12,9 +16,9 @@
     @apply bg-gradient-to-br from-slate-50 to-slate-100 text-slate-900;
   }
   
-  /* Animated gradient background */
+  /* Animated gradient background - Slate & Teal */
   .hero-gradient {
-    background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c);
+    background: linear-gradient(-45deg, #0f172a, #1e3a5f, #0d9488, #334155);
     background-size: 400% 400%;
     animation: gradient 15s ease infinite;
   }
@@ -42,9 +46,9 @@
 }
 
 @keyframes pulse-glow {
-  0% { box-shadow: 0 0 5px rgba(59, 130, 246, 0.5); }
-  50% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 0 0 30px rgba(59, 130, 246, 0.4); }
-  100% { box-shadow: 0 0 5px rgba(59, 130, 246, 0.5); }
+  0% { box-shadow: 0 0 5px rgba(20, 184, 166, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(20, 184, 166, 0.8), 0 0 30px rgba(20, 184, 166, 0.4); }
+  100% { box-shadow: 0 0 5px rgba(20, 184, 166, 0.5); }
 }
 
 @keyframes float {
@@ -67,11 +71,11 @@
   }
   
   .btn-primary {
-    @apply bg-blue-500 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-600 transition-colors;
+    @apply bg-teal-500 text-white px-6 py-2 rounded-lg font-medium hover:bg-teal-600 transition-colors;
   }
-  
+
   .btn-secondary {
-    @apply bg-orange-500 text-white px-6 py-2 rounded-lg font-medium hover:bg-orange-600 transition-colors;
+    @apply bg-slate-700 text-white px-6 py-2 rounded-lg font-medium hover:bg-slate-800 transition-colors;
   }
   
   .status-live {

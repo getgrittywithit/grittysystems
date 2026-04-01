@@ -46,3 +46,46 @@ export async function getContacts() {
 
   return data;
 }
+
+// Types for waitlist table
+export interface WaitlistEntry {
+  id: string;
+  email: string;
+  source: string;
+  created_at: string;
+}
+
+// Insert a new waitlist signup
+export async function insertWaitlist(email: string, source: string = 'website') {
+  const { data, error } = await supabase
+    .from('grittysystems_waitlist')
+    .insert([{ email, source }])
+    .select()
+    .single();
+
+  if (error) {
+    // Handle duplicate email gracefully
+    if (error.code === '23505') {
+      return { alreadyExists: true };
+    }
+    console.error('Error inserting waitlist entry:', error);
+    throw error;
+  }
+
+  return data;
+}
+
+// Get all waitlist entries (for admin)
+export async function getWaitlist() {
+  const { data, error } = await supabase
+    .from('grittysystems_waitlist')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Error fetching waitlist:', error);
+    throw error;
+  }
+
+  return data;
+}
