@@ -127,36 +127,37 @@ export const apps: App[] = [
   {
     id: 'phone-app',
     name: 'AI Phone System',
-    tagline: 'Intelligent multi-line phone management',
+    tagline: 'One Phone. Every Business Line.',
     status: 'development',
     category: 'apps-tools',
-    problem: 'Managing multiple phone lines for different brands or businesses requires expensive services and complex setups',
+    problem: 'Small business owners managing multiple brands pay $15-25+/line/month for basic phone features while missing calls that could be revenue. No tool combines multi-brand switching with AI reception.',
     features: [
-      'Switch between brand numbers instantly',
-      'AI-powered call management',
-      'Unified communication dashboard',
-      'Smart voicemail transcription',
-      'Automated call routing'
+      'Instant brand switching — know which business is being called',
+      'AI receptionist answers when you can\'t with the right greeting',
+      'Voicemail transcription with smart summaries',
+      'Appointment booking directly to your calendar',
+      'FAQ auto-responder for common questions',
+      'Unified dashboard for all calls, texts, voicemails'
     ],
-    description: 'Revolutionary AI-powered phone management system that handles multiple business lines with intelligent call routing and management.',
+    description: 'Replace OpenPhone at a fraction of the cost. One unified system where you switch between business identities instantly while AI handles the calls you can\'t answer.',
     visible: true
   },
   {
     id: 'home-management',
     name: 'Home Management Hub',
-    tagline: 'Family organization made simple',
+    tagline: "Your Family's Digital Command Center",
     status: 'development',
     category: 'apps-tools',
-    problem: 'Families struggle to organize chores, routines, school communications, and daily tasks efficiently',
+    problem: 'Managing a large family means juggling chores, routines, school communications, and daily tasks — parents spend all their energy reminding and nagging instead of enjoying their kids.',
     features: [
-      "Kids' chore and routine portals",
-      'Daily checklist automation',
-      'School email and todo parsing with AI',
-      'Family task coordination',
-      'Progress tracking and rewards',
-      'Smart home integration'
+      'Kid portals with age-appropriate dashboards and daily tasks',
+      'Gamification system — points, streaks, rewards for screen time and allowance',
+      'Homeschool curriculum builder with progress tracking',
+      'Public school email parser — AI extracts action items automatically',
+      'FlyLady-inspired zone cleaning and routine automation',
+      'Parent dashboard with whole-family overview'
     ],
-    description: 'Comprehensive family organization system that brings structure and efficiency to household management.',
+    description: 'Every section of your home management binder, powered by AI. Chores, school, meals, maintenance — all connected, all gamified. Built and tested by a family of 8.',
     visible: true
   },
   {
@@ -182,19 +183,20 @@ export const apps: App[] = [
   {
     id: 'grit-collective',
     name: 'Grit Collective',
-    tagline: 'AI-powered e-commerce automation',
+    tagline: 'Handmade Heart, Automated Hustle',
     status: 'live',
     category: 'ecommerce',
     url: 'https://gritcollectiveco.com',
-    problem: 'E-commerce brands struggle with product design, inventory management, and social media automation at scale',
+    problem: 'Small creative businesses struggle to manage product design, fulfillment, and social media across multiple platforms while staying true to their craft.',
     features: [
-      'Connected to Printful & Shopify',
-      'Automated social media posting',
-      'AI-powered product design system',
-      'Handmade + POD product integration',
-      'Daily analytics and optimization'
+      'Handcrafted concrete vessels and coconut-soy candles',
+      'Print-on-demand wall art across 9+ curated collections',
+      'Shopify + Printful integration for zero-inventory fulfillment',
+      'n8n automated social media posting',
+      'Digital printables and planners (100% margin)',
+      'SEO-optimized collections and blog content'
     ],
-    description: 'A live e-commerce brand selling motivational lifestyle products with automated backend systems. Demonstrates the power of our AI-driven product ecosystem.',
+    description: 'Family-crafted home decor and curated art collections, powered by smart automation. Born from resilience, built by a family of 8 in the Texas Hill Country.',
     visible: true,
     featured: true
   },
