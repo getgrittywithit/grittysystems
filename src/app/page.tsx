@@ -1,13 +1,13 @@
 'use client';
 
 import Navigation from '@/components/Navigation';
-import CategorySection from '@/components/CategorySection';
+import SuiteSection from '@/components/SuiteSection';
 import WaitlistForm from '@/components/WaitlistForm';
-import { getSortedCategories, getAppsByCategory } from '@/lib/data';
+import { getSortedSuites, getAppsBySuite } from '@/lib/data';
+import Link from 'next/link';
 
 export default function HomePage() {
-  const categories = getSortedCategories();
-  const appsByCategory = getAppsByCategory();
+  const suites = getSortedSuites();
 
   return (
     <div className="min-h-screen">
@@ -29,36 +29,30 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-white/90 mb-10 max-w-4xl mx-auto leading-relaxed">
-              We create meaningful applications that solve real problems - from AI-powered tools to local services and heartfelt non-profits.
-              Explore our portfolio of purposeful ventures.
+              A portfolio of micro-SaaS products for families, small businesses, and local communities.
+              Each product suite is designed to solve real problems with AI-powered simplicity.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-              <a href="#apps" className="btn-primary pulse-glow transform hover:scale-105 transition-all duration-300 text-lg px-10 py-4">
-                View Our Projects
+              <a href="#suites" className="btn-primary pulse-glow transform hover:scale-105 transition-all duration-300 text-lg px-10 py-4">
+                Explore Our Suites
               </a>
-              <a href="#about" className="btn-secondary transform hover:scale-105 transition-all duration-300 text-lg px-10 py-4 bg-white/20 backdrop-blur-sm border border-white/30 text-white hover:bg-white/30">
-                Our Story
-              </a>
+              <Link href="/products" className="btn-secondary transform hover:scale-105 transition-all duration-300 text-lg px-10 py-4 bg-white/20 backdrop-blur-sm border border-white/30 text-white hover:bg-white/30">
+                View All Products
+              </Link>
             </div>
 
-            {/* What we build */}
-            <div className="mt-12 flex flex-wrap justify-center items-center gap-8 text-white/80">
-              <div className="flex items-center gap-2">
-                <span className="text-2xl">📍</span>
-                <span>Local Services</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-2xl">🛠️</span>
-                <span>AI Applications</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-2xl">🛍️</span>
-                <span>E-Commerce</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-2xl">💜</span>
-                <span>Non-Profit</span>
-              </div>
+            {/* Suite quick links */}
+            <div className="mt-12 flex flex-wrap justify-center items-center gap-4">
+              {suites.map((suite) => (
+                <Link
+                  key={suite.id}
+                  href={`/products/${suite.id}`}
+                  className="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full text-white/90 hover:text-white transition-all"
+                >
+                  <span className="text-xl">{suite.icon}</span>
+                  <span className="text-sm font-medium">{suite.name}</span>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
@@ -69,23 +63,23 @@ export default function HomePage() {
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold text-slate-900 mb-4">Our Approach</h2>
               <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-                We build technology that serves real needs - whether it's a local business, a family tool, or a cause we believe in.
-                Each project reflects our commitment to quality and purpose.
+                We build technology that serves real needs - whether it's a family tool, a small business solution,
+                or a cause we believe in. Each product reflects our commitment to quality and purpose.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="p-8 bg-white rounded-xl shadow-lg border border-slate-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
                 <div className="text-4xl mb-4">⚡</div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">Practical Solutions</h3>
+                <h3 className="text-xl font-bold text-slate-900 mb-3">Micro-SaaS Focus</h3>
                 <p className="text-slate-600">
-                  We focus on solving real problems with technology that actually works - no hype, just results.
+                  Small, focused products that do one thing exceptionally well. No bloat, no complexity.
                 </p>
               </div>
               <div className="p-8 bg-white rounded-xl shadow-lg border border-slate-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <div className="text-4xl mb-4">🏠</div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">Local First</h3>
+                <div className="text-4xl mb-4">🎯</div>
+                <h3 className="text-xl font-bold text-slate-900 mb-3">Suite Organization</h3>
                 <p className="text-slate-600">
-                  Many of our projects serve our Boerne, Texas community - strengthening local connections through technology.
+                  Products grouped by audience. Use them standalone or together for a complete solution.
                 </p>
               </div>
               <div className="p-8 bg-white rounded-xl shadow-lg border border-slate-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
@@ -99,25 +93,28 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Featured Projects by Category */}
-        <section id="apps" className="py-16 px-4 sm:px-6 lg:px-8 bg-slate-50">
+        {/* Product Suites */}
+        <section id="suites" className="py-16 px-4 sm:px-6 lg:px-8 bg-slate-50">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-slate-900 mb-4">Our Projects</h2>
+              <h2 className="text-3xl font-bold text-slate-900 mb-4">Our Product Suites</h2>
               <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-                From local services to AI-powered applications, each project represents our commitment to
-                building technology that matters. Organized by focus area.
+                Products organized by who they serve. Click any product to learn more,
+                or explore an entire suite to see how they work together.
               </p>
             </div>
 
-            {/* Category Sections */}
-            {categories.map((category) => (
-              <CategorySection
-                key={category.id}
-                category={category}
-                apps={appsByCategory.get(category.id) || []}
-              />
-            ))}
+            {/* Suite Sections */}
+            {suites.map((suite) => {
+              const apps = getAppsBySuite(suite.id);
+              return (
+                <SuiteSection
+                  key={suite.id}
+                  suite={suite}
+                  apps={apps}
+                />
+              );
+            })}
           </div>
         </section>
 
@@ -131,53 +128,77 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="text-center mb-16">
               <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-                How We Build
+                Why Product Suites?
               </h2>
               <p className="text-xl text-white/80 max-w-3xl mx-auto">
-                We combine modern technologies with thoughtful design to create applications that
-                genuinely improve people's lives. Here's our approach to building meaningful software.
+                We believe in focused products that can stand alone or work together.
+                This approach lets you start small and grow with your needs.
               </p>
             </div>
 
             <div className="grid md:grid-cols-3 gap-8">
               <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
-                <div className="text-4xl mb-4">🎯</div>
-                <h3 className="text-2xl font-bold text-white mb-4">Purpose-Driven</h3>
+                <div className="text-4xl mb-4">🧩</div>
+                <h3 className="text-2xl font-bold text-white mb-4">Modular Design</h3>
                 <p className="text-white/80">
-                  Every project starts with a real problem. We build technology to serve people,
-                  not the other way around.
+                  Each product works independently. Buy just what you need today,
+                  add more later as your needs grow.
+                </p>
+              </div>
+
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+                <div className="text-4xl mb-4">💰</div>
+                <h3 className="text-2xl font-bold text-white mb-4">Fair Pricing</h3>
+                <p className="text-white/80">
+                  Most products under $20/month. Platform bundles offer savings
+                  when you need the full suite.
                 </p>
               </div>
 
               <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
                 <div className="text-4xl mb-4">🔗</div>
-                <h3 className="text-2xl font-bold text-white mb-4">Independent Ventures</h3>
+                <h3 className="text-2xl font-bold text-white mb-4">Built to Connect</h3>
                 <p className="text-white/80">
-                  Each project operates independently while showcasing what we can build.
-                  Real businesses solving real problems.
-                </p>
-              </div>
-
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
-                <div className="text-4xl mb-4">📱</div>
-                <h3 className="text-2xl font-bold text-white mb-4">Thoughtful Technology</h3>
-                <p className="text-white/80">
-                  We carefully choose our tech stack for each project, prioritizing maintainability,
-                  performance, and long-term sustainability.
+                  Products within a suite share data seamlessly. Your meal plan
+                  connects to your shopping list connects to your budget.
                 </p>
               </div>
             </div>
 
             <div className="mt-12 text-center">
-              <a href="#apps" className="btn-primary text-lg px-8 py-4 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600">
-                Explore All Projects
-              </a>
+              <Link href="/products" className="btn-primary text-lg px-8 py-4 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600">
+                Explore All Suites
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Stats Section */}
+        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+              <div>
+                <div className="text-4xl font-bold text-teal-600 mb-2">5</div>
+                <div className="text-slate-600">Product Suites</div>
+              </div>
+              <div>
+                <div className="text-4xl font-bold text-teal-600 mb-2">10+</div>
+                <div className="text-slate-600">Total Products</div>
+              </div>
+              <div>
+                <div className="text-4xl font-bold text-green-600 mb-2">5</div>
+                <div className="text-slate-600">Live & Earning</div>
+              </div>
+              <div>
+                <div className="text-4xl font-bold text-amber-600 mb-2">4</div>
+                <div className="text-slate-600">In Development</div>
+              </div>
             </div>
           </div>
         </section>
 
         {/* Newsletter Signup */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8">
+        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-slate-50">
           <div className="max-w-2xl mx-auto">
             <WaitlistForm />
           </div>
@@ -188,7 +209,7 @@ export default function HomePage() {
       <footer className="bg-slate-900 text-white py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-slate-400">
-            © 2026 GrittySystems. Building technology with purpose and heart.
+            &copy; 2026 GrittySystems. Building technology with purpose and heart.
           </p>
         </div>
       </footer>
